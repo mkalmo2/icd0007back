@@ -1,11 +1,9 @@
 import Item from "./Item.js";
+import ItemDao from "./ItemDao.js";
 
 const ul = document.getElementById('list');
 const button = document.getElementById('button1');
 const input = document.getElementById('input1');
-
-let counter = 1;
-let items = [new Item(counter++, 'item 1'), new Item(counter++, 'item 2')];
 
 render(); // call render function after page is loaded.
 
@@ -15,19 +13,21 @@ button.addEventListener('click', e => {
     input.value = '';
 });
 
-function addItem(name) {
-    items.push(new Item(counter++, name));
+async function addItem(name) {
+    await new ItemDao().saveItem(new Item(null, name));
 
     render();
 }
 
-function deleteItem(id) {
-    items = items.filter(each => each.id !== id);
+async function deleteItem(id) {
+    await new ItemDao().deleteItem(id);
 
     render();
 }
 
-function render() {
+async function render() {
+
+    const items = await new ItemDao().getAllItems();
 
     while (ul.hasChildNodes()) {
         ul.removeChild(ul.lastChild);
