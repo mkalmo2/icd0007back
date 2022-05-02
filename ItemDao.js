@@ -1,5 +1,5 @@
 
-const baseUrl = 'http://localhost:8080/api.php';
+const baseUrl = 'http://localhost:8080/api/api.php';
 
 export default class ItemDao {
 
