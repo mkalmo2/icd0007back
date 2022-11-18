@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+
+<script type="module">
+
+    const response = await fetch('error-messages.php');
+
+    const contents = await response.json();
+
+    if (response.status === 400) {
+        showText(`Juhtus viga! `);
+        showText(contents.errors[0]);
+    } else {
+        showText(`Sisestati kirje id-ga ${contents.id}.`);
+    }
+
+    function showText(text) {
+        document.body.appendChild(document.createTextNode(text));
+    }
+
+</script>
+
+</body>
+</html>

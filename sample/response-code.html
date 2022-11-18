@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+
+<script type="module">
+
+    const response = await fetch('response-code.php');
+
+    console.log(response.status);
+
+    if (response.status === 404) {
+        showText('Lehte ei leitud.');
+    } else {
+        showText(await response.text());
+    }
+
+    function showText(text) {
+        document.body.appendChild(document.createTextNode(text));
+    }
+
+</script>
+
+</body>
+</html>
