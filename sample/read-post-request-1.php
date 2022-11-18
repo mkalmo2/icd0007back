@@ -1,10 +1,7 @@
 <pre><?php
 
 var_dump($_POST);
-
-$rawData = file_get_contents('php://input');
-
-var_dump($rawData);
+var_dump($_REQUEST);
 
 ?></pre>
 

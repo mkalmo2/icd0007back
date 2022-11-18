@@ -6,4 +6,5 @@ $object = json_decode($jsonAsText);
 
 print_r($object);
 
-print($object->name);
+print $object->name . PHP_EOL;
+print $object->age;
