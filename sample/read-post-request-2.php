@@ -6,7 +6,7 @@ $rawData = file_get_contents('php://input');
 
 $object = json_decode($rawData);
 
-var_dump($rawData);
+var_dump($object);
 
 ?></pre>
 
