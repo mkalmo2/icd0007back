@@ -4,9 +4,7 @@ var_dump($_POST);
 
 $rawData = file_get_contents('php://input');
 
-$object = json_decode($rawData);
-
-var_dump($object);
+var_dump($rawData);
 
 ?></pre>
 

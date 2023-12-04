@@ -5,7 +5,7 @@ header('Content-Type: application/json');
 http_response_code(400);
 
 $e1 = new ErrorMessage('error_first_name_length', [2, 20]);
-$e2 = new ErrorMessage('error_first_name_length', [3, 23]);
+$e2 = new ErrorMessage('error_last_name_length', [3, 23]);
 
 print json_encode(["errors" => [$e1, $e2]]);
 
