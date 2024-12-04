@@ -11,11 +11,6 @@ print json_encode(["errors" => [$e1, $e2]]);
 
 class ErrorMessage {
 
-    public string $code;
-    public array $params;
-
-    public function __construct(string $code, array $params) {
-        $this->code = $code;
-        $this->params = $params;
-    }
+    public function __construct(public string $code,
+                                public array $params) {}
 }

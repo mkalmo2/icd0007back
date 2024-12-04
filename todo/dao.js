@@ -1,5 +1,5 @@
 
-const baseUrl = 'api/api.php';
+const baseUrl = 'https://enos.itcollege.ee/~makalm/icd0007/todo/api.php';
 
 export default class ItemDao {
 
