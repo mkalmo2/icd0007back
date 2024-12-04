@@ -1,0 +1,7 @@
+TITLE_C2F=Celsiusest Fahrenheiti
+TITLE_F2C=Fahrenheitist Celsiusesse
+LINK_C2F=Celsiusest Fahrenheiti
+LINK_F2C=Fahrenheitist Celsiusesse
+BUTTON_CALCULATE=Arvuta
+MESSAGE_C2F={1} kraadi Celsiust on {2} kraadi Fahrenheiti
+ERROR_NAN=Sisestatud temperatuur peab olema number

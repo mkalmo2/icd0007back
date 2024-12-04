@@ -1,0 +1,7 @@
+TITLE_C2F=Celsius to Fahrenheit
+TITLE_F2C=Fahrenheit to Celsius
+LINK_C2F=Celsius to Fahrenheit
+LINK_F2C=Fahrenheit to Celsius
+BUTTON_CALCULATE=Calculate
+MESSAGE_C2F={1} decrees in Celsius is {2} decrees in Fahrenheit
+ERROR_NAN=Temperature must be an integer
