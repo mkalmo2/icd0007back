@@ -4,15 +4,14 @@ require_once 'Item.php';
 
 class ItemDao {
 
-    public function insertItem(Item $item): Item {
+    public function addItem(Item $item): Item {
         $conn = $this->getConnection();
 
         $stmt = $conn->prepare(
-            'INSERT INTO items (text) VALUES (:text)');
+            'INSERT INTO items (text, done) VALUES (:text, :done)');
 
-        $stmt->bindValue(':text', $item->text);
-
-        $stmt->execute();
+        $stmt->execute([':text' => $item->text,
+                        ':done' => $item->done]);
 
         $item->id = $conn->lastInsertId();
 
@@ -25,15 +24,22 @@ class ItemDao {
         $stmt = $conn->prepare(
             'DELETE from items WHERE id = :id');
 
-        $stmt->bindValue(':id', $id);
+        $stmt->execute([':id' => $id]);
+    }
 
-        $stmt->execute();
+    public function markAsDone(string $id): void {
+        $conn = $this->getConnection();
+
+        $stmt = $conn->prepare(
+            'UPDATE items SET done = 1 WHERE id = :id');
+
+        $stmt->execute([':id' => $id]);
     }
 
     public function fetchAllItems(): array {
         $conn = $this->getConnection();
 
-        $stmt = $conn->prepare('SELECT id, text from items');
+        $stmt = $conn->prepare('SELECT id, text, done from items order by id desc');
 
         $stmt->execute();
 
@@ -42,8 +48,8 @@ class ItemDao {
 
     private function mapToItemObjects(PDOStatement $stmt): array {
         $posts = [];
-        foreach($stmt as $row) {
-            $posts[] = new Item($row['id'], $row['text']);
+        foreach ($stmt as $row) {
+            $posts[] = new Item(strval($row['id']), $row['text'], intval($row['done']));
 
         }
 

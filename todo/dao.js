@@ -1,16 +1,16 @@
 
-const baseUrl = 'http://localhost:8080/api/api.php';
+const baseUrl = 'api/api.php';
 
 export default class ItemDao {
 
-    getAllItems() {
+    async getAllItems() {
         const url = baseUrl + '?cmd=find-items'
 
-        return fetch(url).then(response => response.json());
+        return (await fetch(url)).json();
     }
 
-    saveItem(item) {
-        const url = baseUrl + '?cmd=save-item';
+    addItem(item) {
+        const url = baseUrl + '?cmd=add-item';
 
         return fetch(url, {
             method: 'POST',
@@ -21,6 +21,14 @@ export default class ItemDao {
 
     deleteItem(id) {
         let url = baseUrl + '?cmd=delete-item&id=' + id;
+
+        return fetch(url, {
+            method: 'POST'
+        });
+    }
+
+    markAsDone(id) {
+        let url = baseUrl + '?cmd=mark-as-done&id=' + id;
 
         return fetch(url, {
             method: 'POST'
